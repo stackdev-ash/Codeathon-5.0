@@ -1,0 +1,33 @@
+const Donation = require("../../models/Donation");
+
+const deleteDonation = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const donation = await Donation.findOneAndDelete({
+      _id: id,
+      restaurant: req.user.id,
+    });
+
+    if (!donation) {
+      return res.status(404).json({
+        success: false,
+        message: "Donation not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Donation deleted successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+module.exports = {
+  deleteDonation,
+};
